@@ -17,3 +17,4 @@ plots/
 # data files shipped with the repository (stored with Git LFS)
 !data/**/*.rds
 !others/*.rds
+data/
