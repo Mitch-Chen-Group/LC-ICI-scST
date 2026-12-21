@@ -18,3 +18,4 @@ plots/
 !data/**/*.rds
 !others/*.rds
 data/
+others/
