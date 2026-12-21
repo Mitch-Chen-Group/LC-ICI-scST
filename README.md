@@ -6,45 +6,9 @@ Code for Paper:
 
 Sieh JYX, Viola P, Puccio I, Iles S, Cortellini A, Lambie N, Matthews N, Copley SJ, Pinato DJ, Aboagye EO, Chen M. Spatial single-cell analysis reveals macrophage microenvironment associated with immunotherapy resistance in non-small cell lung cancer. npj Precision Oncology, 2026 (In Press)
 
-## Cohort
+## Data availability
 
-10 patients with NSCLC treated with ICI, profiled with the CosMx 1,000-plex RNA panel on 7 slides.
-
-| Slide    | Patients | Response |
-|----------|----------|----------|
-| RUN1_NR1 | P1, P2   | PD       |
-| RUN1_NR2 | P3, P4   | PD       |
-| RUN2_NR3 | P5       | PD       |
-| RUN2_NR4 | P6       | PD       |
-| RUN1_R1  | P7, P8   | PR       |
-| RUN1_R2  | P9       | PR       |
-| RUN2_R3  | P10      | PR       |
-
-## Repository structure
-
-```         
-data/
-  slide_level_pre-qc_data/        per slide: expression matrix + cell metadata after FOV selection, before QC (input to script 01)
-  patient_level_qced_data/        per patient: the 328,283 cells that passed QC, with final cell-type labels
-  flatFiles_polygons_qced_data/   per slide: cell outlines of the QC-passed cells (input to script 09)
-others/
-  Patient_PFS.xlsx                progression-free survival of the 10 patients (script 11)
-  SU2C_MARK_log2tpm_gene_mat.rds  SU2C-MARK bulk RNA-seq, log2(TPM + 1), validation cohort (script 11)
-  SU2C_MARK_metadata.rds          SU2C-MARK clinical metadata (script 11)
-script/                           analysis scripts 01-14, run in order
-```
-
-Large data files are stored with Git LFS. Install Git LFS before cloning, or run `git lfs pull` after cloning.
-
-### Patient-level data (`data/patient_level_qced_data/P*/`)
-
-- `P*_exprs.rds`: genes x cells sparse matrix (962 genes). Values are relative-count normalised (each cell scaled to the median number of detected genes per cell, 60), not raw counts. Raw counts can be recovered as `value * nCount_RNA / 60`.
-- `P*_metadata.rds`: one row per cell. Key columns:
-  - `PatientID`, `slideID`, `fov`, `global_fovID`, `response_lbl` (PD/PR)
-  - `CenterX_global_px`, `CenterY_global_px`, `CenterX_local_px`, `CenterY_local_px` (1 px = 0.12028 µm). Global coordinates are per slide, so they are only comparable within a slide.
-  - `scDblFinder_class`, `scDblFinder_score`: doublet calls used in QC
-  - `major_annot`: 8 major cell types (Epi, Endo, Fib, Mono/Mac, Neu, T, B/Plasma, Unassigned)
-  - `annot_combined`: final labels used in the manuscript, including the macrophage and T-cell subtypes
+The processed data supporting this study will be deposited on Zenodo and the DOI added here. In the meantime, the data are available on reasonable request from the corresponding author, Mitch Chen (d.mitch.chen@gmail.com).
 
 ## Scripts
 
