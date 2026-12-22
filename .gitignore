@@ -14,8 +14,6 @@ plots/
 .Rapp.history
 .Rproj.user/
 
-# data files shipped with the repository (stored with Git LFS)
-!data/**/*.rds
-!others/*.rds
+# local data folders (not shared through this repository)
 data/
 others/
